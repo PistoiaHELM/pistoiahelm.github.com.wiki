@@ -1,0 +1,15 @@
+Tools: GitHub Desktop, Maven, Tomcat
+
+Steps:
+
+*Check out the HELM2WebService project from https://github.com/tony-yuan/HELM2WebService, which contains a Java Restful service to retrieve and manage monomers and rules using local files (monomers.txt and rules.txt). Please note that this is a fork of the master Pistoia project at https://github.com/PistoiaHELM/HELM2WebService, and we will merge later.
+*Thanks to Markus and his team, this project has Maven configured, and you can simply generate the WAR file by running this maven goal “mvn package” from the folder where the project was checked out. The WebService.war file can be found in the target folder, among other filess.
+*You can deploy this WAR file to any java application server, but I dropped it into the webapps folder of my local Tomcat instance running on port 8080. The service context is /WebService/service. To access the GET resources, you call http://localhost:8080/WebService/service/ajaxtool/get. To access the POST resources, you call you call http://localhost:8080/WebService/service/ajaxtool/post
+*Verify that the service is running properly by entering the following URL into your web browser (I prefer Chrome), http://localhost:8080/WebService/service/ajaxtool/get?cmd=helm.monomer.list, and it should return some monomers in JSON format. If successful, try to get all defined rules with this URL http://localhost:8080/WebService/service/ajaxtool/get?cmd=helm.rule.downloadjson
+*Now that the REST service is running, we will try to connect it with the HELM Web Editor. Check out the jsHELM project from https://github.com/tony-yuan/JsHELM, and you will find a file called HELM_Web_Editor.htlm in ~/HELM/publish/demo folder, within which we have these two lines to connect to the service we setup in previous steps:     
+<pre>
+<scripttype='text/javascript'src='http://localhost:8080/WebService/service/ajaxtool/get?cmd=helm.monomer.downloadjson'></script>
+<script type='text/javascript' src='http://localhost:8080/WebService/service/ajaxtool/get?cmd=helm.rule.downloadjson'></script>
+</pre>
+*All the web resources (js, image..) for HELM Web Editor to run are located in the publish folder. You can simply copy the “publish” folder, and paste it into the “webapps" folder of your tomcat server, and rename the folder to “helm”. Now you should be able to start the editor from the following URL: http://localhost:8080/helm/demo/HELM_Web_Editor.html
+*That’s it! I will write another post on how to integrate HELM Monomer Manager and HELM Monomer Manager with HELM2WebService.
