@@ -1,0 +1,16 @@
+Tools: GitHub Desktop, Maven, Tomcat
+
+Note: It is really not much different from the steps I described to integrate HELM Web Editor with HELM2WebService, after we resolved the CORS issues for POST calls in HELM2WebService. Nevertheless, here are the details.
+
+Steps:
+
+*Check out the HELM2WebService project from https://github.com/tony-yuan/HELM2WebService, which contains a Java Restful service to retrieve and manage monomers and rules using local files (monomers.txt and rules.txt). Please note that this is a fork of the master Pistoia project at https://github.com/PistoiaHELM/HELM2WebService, and we will merge later.
+*Execute the maven goal “mvn package” from the folder where the project was checked out to generate the WAR file WebService.war in the target folder.
+*Drop this war file into the webapps folder of your local Tomcat server running on port 8080, restart Tomcat, and the POST resource is available at http://locahost:8080/WebService/service/ajaxtool/post
+*Verify that the service is running properly by entering the following URL into your web browser, http://localhost:8080/WebService/service/ajaxtool/get?cmd=helm.monomer.list, and it should return some monomers in JSON format.
+*Now that the REST service is running, we will try to connect it with the HELM Monomer Manager and HELM Rule Manager. Check out the jsHELM project from https://github.com/tony-yuan/JsHELM, and you will find HELM_Monomer_Manager.html and HELM_Rule_Manager.html in ~/HELM/publish/demo folder, within which we have this line to connect to the service we setup in previous steps.   
+<pre>
+{ ajaxurl: "http://localhost:8080/WebService/service/ajaxtool/post?cmd=" }
+</pre>
+*All the web resources (js, image..) for HELM managers are located in the publish folder. You can simply copy the “publish” folder, and paste it into the “webapps" folder of your tomcat server, and rename the folder to “helm”. Now you should be able to start the managers from the following URLs: http://localhost:8080/helm/demo/HELM_Monomer_Manager.html or http://localhost:8080/helm/demo/HELM_Rule_Manager.html
+*Please note that the web service and web app don't have to be running on the same server. If different, you will need to modify the server name and port number in the html files. 
